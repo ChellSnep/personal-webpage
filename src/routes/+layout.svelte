@@ -9,6 +9,7 @@
 	<link rel="icon" href={favicon} />
 	<title>Cool Awesome PAge</title>
 	<meta name="description" content="Bwawawawa" />
+	<link rel="alternate" type="application/rss+xml" title="snepzone" href="/rss.xml" />
 </svelte:head>
 
 {@render children()}
