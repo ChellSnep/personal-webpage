@@ -12,6 +12,7 @@
 		crossorigin="anonymous"
 	/>
 	<link rel="preload" href="/soul.png" as="image" />
+	<link rel="preload" href="/sound/stone-dragging.mp3" as="audio" />
 </svelte:head>
 
 <Skeleton />
@@ -30,22 +31,36 @@
  
 <div class="stage">
 	<div class="stack">
-		<Name />
+		<!-- <Name /> -->
 
-		<main class="container">
+		<!-- TITLE AND INTRODUCTION -->
+		<div class="container">
 			{@render corners()}
 			
-            <h1>* WIP</h1>
+            <h1 class="title">Welcome to the <span class="snepzone">snepzone</span></h1>
             <hr />
-            <p>My Boss so Big</p>
-			<hr />
-		
+            <p>hellol hai. Making my personal page project to experiment, express myself and archive my work. <span class="tinyy">Annndd to have a outlet for my endless yapping for my interests...</span></p>
+			<br>
+			<p>This site will probably be in an slow and cumbersome state of work-in-progress but fell to stay a while even if it looks bare bones.</p>
+		</div>
+
+		<!-- UPDATE LOG -->
+		<div class="container">
+			{@render corners()}
+			
+			<h1>latest update</h1>
+            <hr />
+		</div>
+
+		<!-- NAV -->
+		<div class="container">
+			{@render corners()}
 			<nav class="links">
 				<a href="/about">About me</a>
 				<a href="/projects">Projects</a>
 				<a href="/test">WIP</a>
 			</nav>
-		</main>
+		</div>
 	</div>
 </div>
 
@@ -123,7 +138,7 @@
 
 	.stack {
 		width: 100%;
-		max-width: 40rem;
+		max-width: 50rem;
 		display: grid;
 		gap: 2.5rem;
 	}
@@ -133,12 +148,24 @@
 		--plus: 20px;
 		position: relative;
 		width: 100%;
-		max-width: 40rem;
 		padding: clamp(1.5rem, 6vw, 3.25rem);
 		border: var(--bw) solid var(--ink);
 		border-radius: 0;
 		background: var(--paper);
 		color: var(--ink);
+	}
+
+	.title {
+		text-align: center;
+	}
+
+	.snepzone {
+		color: var(--accent);
+	}
+
+	.tinyy {
+		font-size: 0.9rem;
+		color: #888;
 	}
 
 	.plus {
