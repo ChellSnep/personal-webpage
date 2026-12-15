@@ -1,6 +1,7 @@
 <script lang="ts">
-	import Name from '#lib/Name.svelte';
+	// import Name from '#lib/Name.svelte';
 	import Skeleton from '#lib/Skeleton.svelte';
+	import { posts } from '#lib/posts.ts';
 </script>
 
 <svelte:head>
@@ -48,8 +49,14 @@
 		<div class="container">
 			{@render corners()}
 			
-			<h1>latest update</h1>
+			<h1>latest updates</h1>
             <hr />
+			{#each posts as post (post.id)}
+				<details id={post.id}>
+					<summary>{post.date}: {post.title}</summary>
+					<!-- <p>{post.text}</p> -->
+				</details>
+			{/each}
 		</div>
 
 		<!-- NAV -->
@@ -59,6 +66,7 @@
 				<a href="/about">About me</a>
 				<a href="/projects">Projects</a>
 				<a href="/test">WIP</a>
+				<a href="/info">News box</a>
 			</nav>
 		</div>
 	</div>
@@ -138,7 +146,7 @@
 
 	.stack {
 		width: 100%;
-		max-width: 50rem;
+		max-width: 60rem;
 		display: grid;
 		gap: 2.5rem;
 	}

@@ -68,9 +68,8 @@
 		min-height: 100dvh;
 		padding: 2rem 1rem;
 		font-family: 'Determination Mono', var(--font);
-		background:
-			radial-gradient(#ffffff40 1px, transparent 1.5px) 0 0 / 4px 4px,
-			linear-gradient(#7488b8, #b4c3e0 70%, #6f8a4e 70%, #435c30);
+		background: url(/wiwxp.jpg) no-repeat;
+		background-size: cover;
 	}
 
 	.window {
