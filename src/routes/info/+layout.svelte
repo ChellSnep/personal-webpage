@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import type { LayoutProps } from './$types';
+	import { posts } from '#lib/posts.ts';
 
 	let { children }: LayoutProps = $props();
 
@@ -11,22 +12,26 @@
 	];
 	const groups = [
 		{
-			name: 'main',
+			name: 'take me back',
 			links: [
 				{ href: '/', name: 'homepage' }
 			]
 		},
-		{ name: 'site', links: tabs }
+		{ name: 'more news', links: tabs }
 	];
 
 	let title = $derived(tabs.find((t) => t.href === page.url.pathname)?.name ?? 'info');
+
+	const lastDate = posts.map((p) => p.date).sort().at(-1);
+
+	const lastUpdate = lastDate ? new Date(lastDate).toLocaleDateString('pl-PL', { day: 'numeric', month: 'numeric', year: 'numeric', timeZone: 'UTC'}) : 'never';
 </script>
 
 <svelte:head>
 	<title>{title} | snepzone</title>
 </svelte:head>
 
-<div class="sky">
+<div class="THEWORDD">
 	<main class="window">
 		<header>
 			<h1>✿ {title}</h1>
@@ -51,12 +56,15 @@
 				{/each}
 			</nav>
 		</div>
+
+		<footer>
+			<p>from my <a href="/rss.xml">rss feed</a>! Last update on: {lastUpdate} </p>
+		</footer>
 	</main>
 </div>
 
 <style>
-	/* dithered sky fading into grass */
-	.sky {
+	.THEWORDD {
 		min-height: 100dvh;
 		padding: 2rem 1rem;
 		font-family: 'Determination Mono', var(--font);
@@ -70,6 +78,7 @@
 		--accent: #eccb8f;
 		--pink: #efb2dc;
 		--green: #a9d48c;
+		--blue: #75bbe4;
 		--slate: #474d65;
 		max-width: 90rem;
 		display: flex;
@@ -92,6 +101,24 @@
 		padding: 0.4rem 1.25rem;
 		background: var(--green);
 		color: var(--slate);
+	}
+
+	footer {
+		font-size: 1rem;
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: center;
+		min-height: 2rem;
+		padding: 0;
+		margin: 0;
+		gap: 0;
+		background: var(--blue);
+		color: var(--slate);
+	}
+
+	footer p {
+		margin: 0;
 	}
 
 	h1 {

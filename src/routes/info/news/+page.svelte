@@ -9,8 +9,6 @@
 	});
 </script>
 
-<p>from my <a href="/rss.xml">rss feed</a>!</p>
-
 {#each posts as post (post.id)}
 	<details id={post.id}>
 		<summary>{post.date}: {post.title}</summary>
